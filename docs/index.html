@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Docs — GLAZE</title>
+  <meta name="description" content="Every GLAZE component, live: liquid glass custom elements in plain JavaScript.">
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../glaze.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="docs.css">
+  <script type="module" src="../glaze.js"></script>
+</head>
+<body class="docs-page">
+  <glaze-navbar>
+    <a class="brand" href="../index.html">GLAZE</a>
+    <a href="index.html" aria-current="page">Docs</a>
+    <a href="../playground/index.html">Playground</a>
+    <a href="../examples/index.html">Examples</a>
+  </glaze-navbar>
+
+  <div class="docs-shell">
+    <nav class="side" aria-label="Components">
+      <p class="side-group">Getting started</p>
+      <a href="#start">Install</a>
+      <a href="#materials">Materials</a>
+      <p class="side-group">Actions</p>
+      <a href="#button">Button</a>
+      <a href="#action">Action Button</a>
+      <a href="#group">Button Group</a>
+      <a href="#slide">Slide to Confirm</a>
+      <p class="side-group">Surfaces</p>
+      <a href="#card">Card</a>
+      <a href="#badge">Badge</a>
+      <a href="#accordion">Accordion</a>
+      <p class="side-group">Inputs</p>
+      <a href="#tabs">Tabs</a>
+      <a href="#switch">Switch</a>
+      <a href="#checkbox">Checkbox</a>
+      <a href="#radio">Radio</a>
+      <a href="#range">Range</a>
+      <a href="#search">Search</a>
+      <a href="#select">Select</a>
+      <p class="side-group">Overlays</p>
+      <a href="#dropdown">Dropdown</a>
+      <a href="#popover">Popover</a>
+      <a href="#dialog">Dialog</a>
+      <a href="#toast">Toast</a>
+      <a href="#tooltip">Tooltip</a>
+      <p class="side-group">Navigation</p>
+      <a href="#navbar">Navigation Bar</a>
+      <a href="#dock">Dock</a>
+    </nav>
+
+    <main class="docs-main">
+      <header class="intro" id="start">
+        <p class="eyebrow">Docs</p>
+        <h1>Components</h1>
+        <p class="lede">Glass custom elements drawn in WebGL2. Every preview on this page is the real element, and the code under it is that preview's own markup.</p>
+        <div class="code-block">
+          <div class="code-bar"><span>Two files, any page</span><button class="copy" type="button">Copy</button></div>
+<pre><code>&lt;link rel="stylesheet" href="glaze.css"&gt;
+&lt;script type="module" src="glaze.js"&gt;&lt;/script&gt;
+
+&lt;glaze-button&gt;Continue&lt;/glaze-button&gt;</code></pre>
+        </div>
+      </header>
+
+      <section class="doc" id="materials">
+        <header class="doc-head">
+          <h2>Materials</h2>
+          <p class="sig">Three looks, tuned with attributes on any glass element.</p>
+        </header>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>Values</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>material</code></td><td><code>clear</code> · <code>frosted</code> · <code>tinted</code></td><td>Clear bends what is behind it, frosted blurs it, tinted lays its own colour over the bend.</td></tr>
+            <tr><td><code>tint</code></td><td>any CSS colour</td><td>The glass's colour.</td></tr>
+            <tr><td><code>tint-amount</code></td><td>0–1</td><td>How much of the tint covers what shows through.</td></tr>
+            <tr><td><code>frost</code></td><td>0–1</td><td>Blur of what is behind (1 ≈ 12px).</td></tr>
+            <tr><td><code>refract</code></td><td>px</td><td>How far the rim bends the backdrop.</td></tr>
+            <tr><td><code>dispersion</code></td><td>0–1</td><td>Colour split along the bend.</td></tr>
+            <tr><td><code>specular</code></td><td>0–2</td><td>Strength of the rim light, inner shading and top reflection.</td></tr>
+            <tr><td><code>radius</code></td><td>px</td><td>Corner radius. Left out, the glass is a pill.</td></tr>
+            <tr><td><code>still</code></td><td>boolean</td><td>No swell under the pointer.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Button -->
+      <section class="doc" id="button">
+        <header class="doc-head">
+          <span class="verb">Press</span>
+          <h2>Button</h2>
+          <p class="sig">Clear or tinted glass that swells under the pointer and flashes where you press.</p>
+        </header>
+        <div class="preview">
+          <div class="stage">
+            <div class="bd bd-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="demo row">
+              <glaze-button>Continue</glaze-button>
+              <glaze-button material="tinted">Save</glaze-button>
+              <glaze-button material="tinted" tint="#1c1916">Export</glaze-button>
+              <glaze-button disabled>Disabled</glaze-button>
+            </div>
+          </div>
+        </div>
+        <div class="when">
+          <div><h3>Use it for</h3><p>One action: submit, save, continue. <code>type="submit"</code> submits its form.</p></div>
+          <div><h3>Not for</h3><p>An action that runs for a while and reports back: that is the Action Button.</p></div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>type</code></td><td><code>button</code> (default), <code>submit</code> or <code>reset</code>, as on a native button.</td></tr>
+            <tr><td><code>disabled</code></td><td>Out of the tab order, no press.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Action Button -->
+      <section class="doc" id="action">
+        <header class="doc-head">
+          <span class="verb">Merge</span>
+          <h2>Action Button</h2>
+          <p class="sig">An async action whose arrow is a separate droplet. Press it and the droplet melts into the body: a spinner while it runs, a check when it lands.</p>
+        </header>
+        <div class="preview">
+          <div class="stage">
+            <div class="bd bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="demo row">
+              <glaze-action-button working-label="Deploying" done-label="Deployed" reset-after="2400">Deploy</glaze-action-button>
+              <glaze-action-button material="clear" working-label="Publishing" done-label="Published" reset-after="2400">Publish</glaze-action-button>
+            </div>
+          </div>
+        </div>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-split" aria-hidden="true"><i></i></div>
+            <div class="demo row">
+              <glaze-action-button id="pay" size="lg" tint="#1c1916" working-label="Paying" done-label="Paid" error-label="Card declined · Retry">Pay $24</glaze-action-button>
+              <glaze-button id="pay-reset" type="button">Start over</glaze-button>
+            </div>
+          </div>
+<template class="js">const pay = document.querySelector('#pay');
+let tries = 0;
+
+// Return a promise: the button stays merged until it settles.
+pay.action = () => new Promise((resolve, reject) => {
+  setTimeout(++tries % 2 ? () => reject(new Error('declined')) : resolve, 1400);
+});
+
+pay.addEventListener('glaze-done', () => Glaze.toast('Paid', { kind: 'success' }));
+document.querySelector('#pay-reset').addEventListener('click', () => pay.reset());</template>
+        </div>
+        <div class="when">
+          <div><h3>Use it for</h3><p>One action that takes a moment and should say how it went: deploy, publish, pay, send.</p></div>
+          <div><h3>Not for</h3><p>Instant actions (use a Button), or an action that needs a deliberate gesture (Slide to Confirm).</p></div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute / property</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>action</code> <span class="tag">property</span></td><td>A function run on press. Return a promise to stay merged until it settles; a throw or rejection splits the droplet off again.</td></tr>
+            <tr><td><code>working-label</code></td><td>Label while the action runs. Default: the idle label.</td></tr>
+            <tr><td><code>done-label</code></td><td>Label after a success. Default: the idle label.</td></tr>
+            <tr><td><code>error-label</code></td><td>Replaces the idle label after a failure, until the next press.</td></tr>
+            <tr><td><code>reset-after</code></td><td>Milliseconds after a success before the droplet splits off. <code>0</code> (default) stays merged.</td></tr>
+            <tr><td><code>size</code></td><td><code>sm</code>, <code>md</code> (default) or <code>lg</code>.</td></tr>
+            <tr><td><code>icon</code></td><td>Text for the droplet in place of the arrow (an emoji, a glyph).</td></tr>
+            <tr><td><code>reset()</code> <span class="tag">method</span></td><td>Back to idle; a running action's result is dropped.</td></tr>
+            <tr><td><code>glaze-action</code> · <code>glaze-done</code> · <code>glaze-error</code> <span class="tag">events</span></td><td>Before the action (cancelable), on success, on failure (<code>detail.error</code>).</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Button Group -->
+      <section class="doc" id="group">
+        <header class="doc-head">
+          <span class="verb">Share</span>
+          <h2>Button Group</h2>
+          <p class="sig">Related actions in one body of glass, side by side or stacked. One tab stop, arrow keys between its items.</p>
+        </header>
+        <div class="preview">
+          <div class="stage">
+            <div class="bd bd-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="demo row">
+              <glaze-button-group>
+                <glaze-button>Day</glaze-button>
+                <glaze-button>Week</glaze-button>
+                <glaze-button>Month</glaze-button>
+              </glaze-button-group>
+              <glaze-button-group orientation="vertical">
+                <glaze-button>Cut</glaze-button>
+                <glaze-button>Copy</glaze-button>
+                <glaze-button>Paste</glaze-button>
+              </glaze-button-group>
+            </div>
+          </div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>orientation</code></td><td><code>horizontal</code> (default) or <code>vertical</code>.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Slide to Confirm -->
+      <section class="doc" id="slide">
+        <header class="doc-head">
+          <span class="verb">Drag</span>
+          <h2>Slide to Confirm</h2>
+          <p class="sig">Drag the glass thumb to the end to run one deliberate action. Let go early and it springs back.</p>
+        </header>
+        <div class="preview">
+          <div class="stage">
+            <div class="bd bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="demo" style="width:min(100%,380px)">
+              <glaze-slide-confirm autoreset label="Slide to send" done-label="Sent"></glaze-slide-confirm>
+            </div>
+          </div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>label</code> · <code>done-label</code></td><td>The track's text before and after.</td></tr>
+            <tr><td><code>autoreset</code></td><td>Springs back to the start after confirming.</td></tr>
+            <tr><td><code>glaze-confirm</code> <span class="tag">event</span></td><td>Fires when the thumb reaches the end.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Card -->
+      <section class="doc" id="card">
+        <header class="doc-head">
+          <span class="verb">Hold</span>
+          <h2>Card</h2>
+          <p class="sig">Frosted glass that holds your content while its rim bends what slides behind.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-tall">
+            <div class="bd bd-sun" aria-hidden="true"><i></i><i></i><span data-glaze-paint>Hold</span></div>
+            <div class="demo">
+              <glaze-card style="width:min(100%,340px)">
+                <p class="card-kicker">Tuesday</p>
+                <h3 class="card-title">Morning run</h3>
+                <p class="card-text">5.2 km · 27 min · the frost is a real blur of the page behind the card.</p>
+              </glaze-card>
+            </div>
+          </div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>radius</code></td><td>Corner radius in px (default 22).</td></tr>
+            <tr><td><code>frost</code> · <code>tint</code> · <code>tint-amount</code></td><td>See Materials.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Badge -->
+      <section class="doc" id="badge">
+        <header class="doc-head">
+          <span class="verb">Flow</span>
+          <h2>Badge</h2>
+          <p class="sig">A one-word pill. Add <code>flow</code> and its text runs through the glass.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="demo row">
+              <glaze-badge>New</glaze-badge>
+              <glaze-badge flow>Shipping today</glaze-badge>
+              <glaze-badge tint="#f5c518" tone="light">Beta</glaze-badge>
+              <glaze-badge material="clear" tone="light">Draft</glaze-badge>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Accordion -->
+      <section class="doc" id="accordion">
+        <header class="doc-head">
+          <span class="verb">Part</span>
+          <h2>Accordion</h2>
+          <p class="sig">Tiles of glass that open one at a time, or several with <code>multiple</code>.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-tall">
+            <div class="bd bd-blocks" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="demo" style="width:min(100%,460px)">
+              <glaze-accordion>
+                <glaze-accordion-item summary="What does it need?" open>
+                  <p>A browser with WebGL2. Without it the same elements fall back to backdrop-filter.</p>
+                </glaze-accordion-item>
+                <glaze-accordion-item summary="Does it need a build step?">
+                  <p>No. Link one stylesheet and one module.</p>
+                </glaze-accordion-item>
+                <glaze-accordion-item summary="What about reduced motion?">
+                  <p>Springs snap to their end and nothing bounces.</p>
+                </glaze-accordion-item>
+              </glaze-accordion>
+            </div>
+          </div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>multiple</code></td><td>Lets several items stay open.</td></tr>
+            <tr><td><code>summary</code> · <code>open</code> <span class="tag">item</span></td><td>The item's title, and whether it starts open.</td></tr>
+            <tr><td><code>glaze-toggle</code> <span class="tag">event</span></td><td>An item opened or closed.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Tabs -->
+      <section class="doc" id="tabs">
+        <header class="doc-head">
+          <span class="verb">Travel</span>
+          <h2>Tabs</h2>
+          <p class="sig">A segmented control whose selection travels as a lens from one label to the next.</p>
+        </header>
+        <div class="preview">
+          <div class="stage">
+            <div class="bd bd-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="demo">
+              <glaze-tabs>
+                <glaze-tab panel="overview" selected>Overview</glaze-tab>
+                <glaze-tab panel="traffic">Traffic</glaze-tab>
+                <glaze-tab panel="notes">Notes</glaze-tab>
+                <glaze-panel id="overview">A lens of clear glass sits on the selected label.</glaze-panel>
+                <glaze-panel id="traffic" hidden>Arrow keys move the lens without a click.</glaze-panel>
+                <glaze-panel id="notes" hidden>Panels are ordinary elements with matching ids.</glaze-panel>
+              </glaze-tabs>
+            </div>
+          </div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>panel</code> <span class="tag">tab</span></td><td>The id of the <code>glaze-panel</code> it shows.</td></tr>
+            <tr><td><code>selected</code> <span class="tag">tab</span></td><td>The tab selected at first.</td></tr>
+            <tr><td><code>glaze-change</code> <span class="tag">event</span></td><td>The selection moved.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Switch -->
+      <section class="doc" id="switch">
+        <header class="doc-head">
+          <span class="verb">Flip</span>
+          <h2>Switch</h2>
+          <p class="sig">An on/off switch whose knob slides on a spring while the track takes the tint.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-split" aria-hidden="true"><i></i></div>
+            <div class="demo stack-left">
+              <glaze-switch checked>Notifications</glaze-switch>
+              <glaze-switch>Low power mode</glaze-switch>
+            </div>
+          </div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>checked</code> · <code>value</code> · <code>name</code></td><td>As on a checkbox input; it takes part in its form.</td></tr>
+            <tr><td><code>glaze-change</code> <span class="tag">event</span></td><td><code>detail.checked</code>.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Checkbox -->
+      <section class="doc" id="checkbox">
+        <header class="doc-head">
+          <span class="verb">Tick</span>
+          <h2>Checkbox</h2>
+          <p class="sig">A checkbox under a cap of clear glass. It takes part in the surrounding form.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-split" aria-hidden="true"><i></i></div>
+            <div class="demo stack-left">
+              <glaze-checkbox checked value="terms">Accept the terms</glaze-checkbox>
+              <glaze-checkbox value="news">Send me the changelog</glaze-checkbox>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Radio -->
+      <section class="doc" id="radio">
+        <header class="doc-head">
+          <span class="verb">Choose</span>
+          <h2>Radio</h2>
+          <p class="sig">One of several. Arrow keys move the check; the group submits a single value.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-split" aria-hidden="true"><i></i></div>
+            <div class="demo">
+              <glaze-radio-group name="plan" value="studio">
+                <glaze-radio value="solo">Solo</glaze-radio>
+                <glaze-radio value="studio">Studio</glaze-radio>
+                <glaze-radio value="house">House</glaze-radio>
+              </glaze-radio-group>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Range -->
+      <section class="doc" id="range">
+        <header class="doc-head">
+          <span class="verb">Slide</span>
+          <h2>Range</h2>
+          <p class="sig">A range slider with a clear glass thumb. The value is on the element and in the form.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="demo" style="width:min(100%,380px)">
+              <glaze-range id="volume" min="0" max="100" value="42" label="Volume"></glaze-range>
+            </div>
+          </div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>min</code> · <code>max</code> · <code>step</code> · <code>value</code></td><td>As on a range input.</td></tr>
+            <tr><td><code>label</code></td><td>Accessible name.</td></tr>
+            <tr><td><code>glaze-change</code> <span class="tag">event</span></td><td><code>detail.value</code>.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Search -->
+      <section class="doc" id="search">
+        <header class="doc-head">
+          <span class="verb">Find</span>
+          <h2>Search</h2>
+          <p class="sig">A field that filters its options as you type.</p>
+        </header>
+        <div class="preview">
+          <div class="stage">
+            <div class="bd bd-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="demo" style="width:min(100%,360px)">
+              <glaze-search placeholder="Search fruit">
+                <glaze-option value="apple">Apple</glaze-option>
+                <glaze-option value="apricot">Apricot</glaze-option>
+                <glaze-option value="pear">Pear</glaze-option>
+                <glaze-option value="plum">Plum</glaze-option>
+              </glaze-search>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Select -->
+      <section class="doc" id="select">
+        <header class="doc-head">
+          <span class="verb">Stretch</span>
+          <h2>Select</h2>
+          <p class="sig">A select whose list opens out of the field as one sheet of glass.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-blocks" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="demo">
+              <glaze-select name="fruit" value="pear">
+                <glaze-option value="apple">Apple</glaze-option>
+                <glaze-option value="pear">Pear</glaze-option>
+                <glaze-option value="plum">Plum</glaze-option>
+              </glaze-select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dropdown -->
+      <section class="doc" id="dropdown">
+        <header class="doc-head">
+          <span class="verb">Open</span>
+          <h2>Dropdown</h2>
+          <p class="sig">A menu of actions that swells out under its trigger. Escape or an outside press closes it.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-blocks" aria-hidden="true"><i></i><i></i><i></i></div>
+            <div class="demo">
+              <glaze-dropdown id="file-menu" label="File">
+                <glaze-item value="new">New</glaze-item>
+                <glaze-item value="open">Open…</glaze-item>
+                <glaze-item value="save">Save</glaze-item>
+              </glaze-dropdown>
+            </div>
+          </div>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>label</code></td><td>The trigger's text.</td></tr>
+            <tr><td><code>glaze-select</code> <span class="tag">event</span></td><td><code>detail.value</code> of the item chosen.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Popover -->
+      <section class="doc" id="popover">
+        <header class="doc-head">
+          <span class="verb">Unfold</span>
+          <h2>Popover</h2>
+          <p class="sig">A small surface anchored to its button.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-sun" aria-hidden="true"><i></i><i></i></div>
+            <div class="demo">
+              <glaze-popover label="About">
+                <p>GLAZE draws one shared WebGL2 context and copies each surface into its own canvas.</p>
+              </glaze-popover>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Dialog -->
+      <section class="doc" id="dialog">
+        <header class="doc-head">
+          <span class="verb">Rise</span>
+          <h2>Dialog</h2>
+          <p class="sig">A frosted pane over a dimmed page. Escape closes it and focus stays inside.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-ink">
+            <div class="bd bd-sun" aria-hidden="true"><i></i><i></i><span data-glaze-paint>Rise</span></div>
+            <div class="demo">
+              <glaze-button id="open-dialog" type="button" material="tinted" tint="#c2410c">Delete file…</glaze-button>
+              <glaze-dialog id="confirm-dialog">
+                <h2>Delete this file?</h2>
+                <p>It goes for good. The page behind the pane is what the glass is bending.</p>
+                <div class="row">
+                  <glaze-button type="button" data-close>Cancel</glaze-button>
+                  <glaze-button type="button" data-close material="tinted" tint="#c2410c">Delete</glaze-button>
+                </div>
+              </glaze-dialog>
+            </div>
+          </div>
+<template class="js">document.querySelector('#open-dialog').addEventListener('click', () => {
+  document.querySelector('#confirm-dialog').show();
+});</template>
+        </div>
+        <table class="api">
+          <thead><tr><th>Attribute / method</th><th>What it does</th></tr></thead>
+          <tbody>
+            <tr><td><code>show()</code> · <code>close()</code></td><td>Open and close it. Anything marked <code>data-close</code> inside closes it too.</td></tr>
+            <tr><td><code>static</code></td><td>A press outside does not close it.</td></tr>
+            <tr><td><code>glaze-close</code> <span class="tag">event</span></td><td>It closed.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Toast -->
+      <section class="doc" id="toast">
+        <header class="doc-head">
+          <span class="verb">Arrive</span>
+          <h2>Toast</h2>
+          <p class="sig">Call <code>Glaze.toast()</code> from anywhere. Swipe one away, or press Close.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-split" aria-hidden="true"><i></i></div>
+            <div class="demo row">
+              <glaze-button type="button" id="toast-info">Show info</glaze-button>
+              <glaze-button type="button" id="toast-ok" material="tinted">Show success</glaze-button>
+            </div>
+          </div>
+<template class="js">Glaze.toast('Saved', {
+  description: 'The material stayed in the page.',
+  kind: 'success', // 'info' · 'success' · 'warning' · 'danger'
+  duration: 3000,
+});</template>
+        </div>
+      </section>
+
+      <!-- Tooltip -->
+      <section class="doc" id="tooltip">
+        <header class="doc-head">
+          <span class="verb">Hint</span>
+          <h2>Tooltip</h2>
+          <p class="sig">Hover or focus the control: the tip is glass and sits above it.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-sun" aria-hidden="true"><i></i><i></i></div>
+            <div class="demo">
+              <glaze-tooltip text="Saves the current material">
+                <glaze-button type="button">Save</glaze-button>
+              </glaze-tooltip>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Navbar -->
+      <section class="doc" id="navbar">
+        <header class="doc-head">
+          <span class="verb">Stay</span>
+          <h2>Navigation Bar</h2>
+          <p class="sig">The bar at the top of this page is <code>glaze-navbar</code>: it sticks, and bends the page as it scrolls under it.</p>
+        </header>
+      </section>
+
+      <!-- Dock -->
+      <section class="doc" id="dock">
+        <header class="doc-head">
+          <span class="verb">Reach</span>
+          <h2>Dock</h2>
+          <p class="sig">Icons grow toward the pointer and settle when it leaves.</p>
+        </header>
+        <div class="preview">
+          <div class="stage stage-short">
+            <div class="bd bd-stripes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            <div class="demo">
+              <glaze-dock>
+                <a href="#button" aria-label="Button">B</a>
+                <a href="#card" aria-label="Card">C</a>
+                <a href="#tabs" aria-label="Tabs">T</a>
+                <a href="../playground/index.html" aria-label="Playground">P</a>
+              </glaze-dock>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="page-foot">GLAZE · MIT · The glass optics are a port of <a href="https://github.com/bilalgursen/liquid-glass">Liquid Glass UI</a> (MIT).</footer>
+    </main>
+  </div>
+
+  <script src="docs.js"></script>
+  <script type="module">
+    document.querySelector('#open-dialog').addEventListener('click', () => {
+      document.querySelector('#confirm-dialog').show();
+    });
+    document.querySelector('#toast-info').addEventListener('click', () => {
+      Glaze.toast('Heads up', { description: 'Toasts pile up in the corner.', kind: 'info' });
+    });
+    document.querySelector('#toast-ok').addEventListener('click', () => {
+      Glaze.toast('Saved', { description: 'The material stayed in the page.', kind: 'success' });
+    });
+    document.querySelector('#file-menu').addEventListener('glaze-select', (event) => {
+      Glaze.toast(event.detail.value, { kind: 'info', duration: 1800 });
+    });
+    const pay = document.querySelector('#pay');
+    let tries = 0;
+    pay.action = () => new Promise((resolve, reject) => {
+      setTimeout(++tries % 2 ? () => reject(new Error('declined')) : resolve, 1400);
+    });
+    pay.addEventListener('glaze-done', () => Glaze.toast('Paid', { kind: 'success', duration: 1800 }));
+    document.querySelector('#pay-reset').addEventListener('click', () => pay.reset());
+  </script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Form — GLAZE</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../glaze.css">
+  <link rel="stylesheet" href="../site.css">
+  <script type="module" src="../glaze.js"></script>
+</head>
+<body>
+  <glaze-navbar>
+    <a class="brand" href="../index.html">GLAZE</a>
+    <a href="../docs/index.html">Docs</a>
+    <a href="index.html">Examples</a>
+  </glaze-navbar>
+  <main class="wrap" style="padding:2rem 0 4rem">
+    <h1>Form</h1>
+    <p class="lede">Switch, checkbox, radio, range, select, and search submit through form-associated custom elements.</p>
+    <div class="stage" style="display:block">
+      <span class="blob coral"></span>
+      <span class="block blue"></span>
+      <span class="block gold"></span>
+      <form class="plain" id="profile">
+        <glaze-search name="query" placeholder="Find a city">
+          <glaze-option value="lisbon">Lisbon</glaze-option>
+          <glaze-option value="kyoto">Kyoto</glaze-option>
+          <glaze-option value="oslo">Oslo</glaze-option>
+        </glaze-search>
+        <glaze-select name="pace" value="walk">
+          <glaze-option value="walk">Walk</glaze-option>
+          <glaze-option value="cycle">Cycle</glaze-option>
+          <glaze-option value="train">Train</glaze-option>
+        </glaze-select>
+        <glaze-radio-group name="seat" value="window">
+          <glaze-radio value="window">Window</glaze-radio>
+          <glaze-radio value="aisle">Aisle</glaze-radio>
+        </glaze-radio-group>
+        <glaze-range name="bags" min="0" max="4" step="1" value="1" label="Bags"></glaze-range>
+        <glaze-switch name="alerts" value="yes">Trip alerts</glaze-switch>
+        <glaze-checkbox name="terms" value="accepted">I know this is a demo</glaze-checkbox>
+        <glaze-button type="submit" material="tinted">Save trip</glaze-button>
+      </form>
+    </div>
+    <glaze-card id="result" style="margin-top:1rem" hidden>
+      <h2>Submitted</h2>
+      <p id="result-copy"></p>
+    </glaze-card>
+  </main>
+  <script type="module">
+    document.querySelector('#profile').addEventListener('submit', (event) => {
+      event.preventDefault();
+      const data = new FormData(event.target);
+      const lines = [...data.entries()].map(([key, value]) => `${key}: ${value}`).join(' · ');
+      const card = document.querySelector('#result');
+      card.hidden = false;
+      document.querySelector('#result-copy').textContent = lines || 'Nothing checked.';
+      Glaze.refresh();
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard — GLAZE</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../glaze.css">
+  <link rel="stylesheet" href="../site.css">
+  <script type="module" src="../glaze.js"></script>
+</head>
+<body>
+  <glaze-navbar>
+    <a class="brand" href="../index.html">GLAZE</a>
+    <a href="../docs/index.html">Docs</a>
+    <a href="index.html">Examples</a>
+    <glaze-tooltip text="Opens a short note">
+      <glaze-button type="button" id="note" material="tinted">Note</glaze-button>
+    </glaze-tooltip>
+  </glaze-navbar>
+  <main class="wrap" style="padding:1.5rem 0 4rem">
+    <div class="stage" style="display:block;margin-bottom:1rem">
+      <span class="blob coral"></span>
+      <span class="block blue"></span>
+      <span class="block gold"></span>
+      <span class="blob green"></span>
+      <div class="stack" style="justify-items:stretch">
+        <div class="row">
+          <glaze-badge>Studio</glaze-badge>
+          <glaze-badge flow tint="#f5c518" tone="light">Live glass</glaze-badge>
+        </div>
+        <glaze-tabs>
+          <glaze-tab panel="overview" selected>Overview</glaze-tab>
+          <glaze-tab panel="light">Light</glaze-tab>
+          <glaze-tab panel="notes">Notes</glaze-tab>
+          <glaze-panel id="overview">
+            <div class="row">
+              <glaze-card style="width:180px"><p class="kicker">Visits</p><p class="stat">1,284</p></glaze-card>
+              <glaze-card style="width:180px"><p class="kicker">Latency</p><p class="stat">18ms</p></glaze-card>
+            </div>
+          </glaze-panel>
+          <glaze-panel id="light" hidden>
+            <glaze-range id="lamp" min="0" max="100" value="60" label="Lamp"></glaze-range>
+          </glaze-panel>
+          <glaze-panel id="notes" hidden>
+            <glaze-accordion>
+              <glaze-accordion-item summary="Why it is quiet" open>
+                <p>The renderer sleeps when every spring has settled.</p>
+              </glaze-accordion-item>
+              <glaze-accordion-item summary="Where color lives">
+                <p>Only inside the stage. The chrome stays paper.</p>
+              </glaze-accordion-item>
+            </glaze-accordion>
+          </glaze-panel>
+        </glaze-tabs>
+      </div>
+    </div>
+    <div class="row">
+      <glaze-action-button id="ship">Publish</glaze-action-button>
+      <glaze-dropdown label="Share">
+        <glaze-item value="Copy link">Copy link</glaze-item>
+        <glaze-item value="Email">Email</glaze-item>
+      </glaze-dropdown>
+    </div>
+  </main>
+  <glaze-dialog id="note-dialog">
+    <h2>A note</h2>
+    <p>This dialog, the dock-less bar, and the toasts are the same components as the docs.</p>
+    <glaze-button type="button" data-close material="tinted">Close</glaze-button>
+  </glaze-dialog>
+  <script type="module">
+    document.querySelector('#note').addEventListener('click', () => document.querySelector('#note-dialog').show());
+    document.querySelector('#ship').addEventListener('glaze-done', () => {
+      Glaze.toast('Published', { description: 'The page is up.', kind: 'success' });
+    });
+    document.querySelector('glaze-dropdown').addEventListener('glaze-select', (event) => {
+      Glaze.toast(event.detail.value, { kind: 'info', duration: 1600 });
+    });
+  </script>
+</body>
+</html>
