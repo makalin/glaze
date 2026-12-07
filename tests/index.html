@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tests — GLAZE</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../glaze.css">
+  <link rel="stylesheet" href="../site.css">
+  <script type="module" src="../glaze.js"></script>
+</head>
+<body>
+  <glaze-navbar>
+    <a class="brand" href="../index.html">GLAZE</a>
+    <a href="../docs/index.html">Docs</a>
+  </glaze-navbar>
+  <main class="wrap" style="padding:1.5rem 0 3rem">
+    <h1>Browser checks</h1>
+    <div id="report" class="report"></div>
+    <div class="stage" id="gallery">
+      <span class="blob coral"></span>
+      <span class="block blue"></span>
+      <span class="block gold"></span>
+      <span class="blob green"></span>
+      <form id="sample">
+        <div class="stack">
+          <glaze-button type="button" id="t-button">Press</glaze-button>
+          <glaze-switch id="t-switch" name="on" value="yes">On</glaze-switch>
+          <glaze-checkbox id="t-check" name="agree" value="yes">Agree</glaze-checkbox>
+          <glaze-radio-group id="t-radio" name="size" value="m">
+            <glaze-radio value="s">S</glaze-radio>
+            <glaze-radio value="m">M</glaze-radio>
+          </glaze-radio-group>
+          <glaze-range id="t-range" name="n" min="0" max="10" value="3"></glaze-range>
+          <glaze-tabs id="t-tabs">
+            <glaze-tab panel="a" selected>A</glaze-tab>
+            <glaze-tab panel="b">B</glaze-tab>
+            <glaze-panel id="a">Alpha</glaze-panel>
+            <glaze-panel id="b" hidden>Beta</glaze-panel>
+          </glaze-tabs>
+          <glaze-accordion id="t-acc">
+            <glaze-accordion-item id="t-item" summary="One">Body</glaze-accordion-item>
+          </glaze-accordion>
+          <glaze-select id="t-select" name="fruit" value="pear">
+            <glaze-option value="apple">Apple</glaze-option>
+            <glaze-option value="pear">Pear</glaze-option>
+          </glaze-select>
+          <glaze-dropdown id="t-drop" label="Menu">
+            <glaze-item value="copy">Copy</glaze-item>
+          </glaze-dropdown>
+          <glaze-search id="t-search">
+            <glaze-option value="apple">Apple</glaze-option>
+            <glaze-option value="pear">Pear</glaze-option>
+          </glaze-search>
+          <glaze-slide-confirm id="t-slide" label="Slide"></glaze-slide-confirm>
+          <glaze-button type="button" id="t-open">Open</glaze-button>
+        </div>
+      </form>
+    </div>
+    <glaze-dialog id="t-dialog"><h2>Hello</h2><glaze-button type="button" data-close>Close</glaze-button></glaze-dialog>
+  </main>
+  <script type="module">
+    const report = document.querySelector('#report');
+    const checks = [];
+    function check(name, ok) {
+      checks.push(ok);
+      const row = document.createElement('div');
+      row.className = ok ? 'pass' : 'fail';
+      row.textContent = `${ok ? 'Pass' : 'Fail'} — ${name}`;
+      report.append(row);
+    }
+    const frame = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+
+    await frame();
+    const tags = ['glaze-button','glaze-action-button','glaze-button-group','glaze-card','glaze-badge','glaze-tabs','glaze-switch','glaze-checkbox','glaze-radio','glaze-range','glaze-dropdown','glaze-select','glaze-popover','glaze-dialog','glaze-accordion','glaze-search','glaze-slide-confirm','glaze-navbar','glaze-dock','glaze-tooltip','glaze-toaster'];
+    check('elements are defined', tags.every((tag) => customElements.get(tag)));
+
+    const button = document.querySelector('#t-button');
+    let presses = 0;
+    button.addEventListener('click', () => { presses += 1; });
+    button.click();
+    check('button click', presses === 1);
+    const canvas = button.querySelector('canvas');
+    check('button drew a canvas', !!canvas && (canvas.width > 0 || document.documentElement.classList.contains('glaze-no-webgl')));
+
+    const sw = document.querySelector('#t-switch');
+    sw.click();
+    check('switch toggles', sw.checked === true && sw.getAttribute('aria-checked') === 'true');
+
+    const box = document.querySelector('#t-check');
+    box.click();
+    check('checkbox toggles', box.checked === true);
+
+    document.querySelector('#t-radio').value = 's';
+    check('radio value', document.querySelector('#t-radio').value === 's');
+
+    const range = document.querySelector('#t-range');
+    range.value = 8;
+    check('range value', range.value === '8');
+
+    const tab = document.querySelector('#t-tabs glaze-tab[panel="b"]');
+    tab.click();
+    check('tabs hide the other panel', document.querySelector('#a').hidden && !document.querySelector('#b').hidden);
+
+    document.querySelector('#t-item .glaze-acc-summary').click();
+    check('accordion opens', document.querySelector('#t-item').hasAttribute('open'));
+
+    document.querySelector('#t-select').value = 'apple';
+    check('select value', document.querySelector('#t-select').value === 'apple');
+
+    const drop = document.querySelector('#t-drop');
+    drop.open();
+    check('dropdown opens', drop.querySelector('.glaze-pop').hidden === false);
+    drop.close();
+
+    const search = document.querySelector('#t-search');
+    search.querySelector('input').value = 'pea';
+    search.querySelector('input').dispatchEvent(new Event('input', { bubbles: true }));
+    const options = [...search.querySelectorAll('glaze-option')];
+    check('search filters', options.some((option) => option.hidden) && options.some((option) => !option.hidden));
+
+    const slide = document.querySelector('#t-slide');
+    let confirmed = false;
+    slide.addEventListener('glaze-confirm', () => { confirmed = true; });
+    slide.dispatchEvent(new KeyboardEvent('keydown', { key: 'End', bubbles: true }));
+    check('slide confirms from the keyboard', confirmed && slide.classList.contains('is-done'));
+
+    const dialog = document.querySelector('#t-dialog');
+    dialog.show();
+    check('dialog opens', dialog.hasAttribute('open'));
+    dialog.close();
+    check('dialog closes', !dialog.hasAttribute('open'));
+
+    const toastNode = Glaze.toast('Test', { description: 'Hello', duration: 0 });
+    check('toast mounts', toastNode.isConnected && toastNode.tagName === 'GLAZE-TOAST');
+
+    const form = new FormData(document.querySelector('#sample'));
+    check('form values', form.get('on') === 'yes' && form.get('agree') === 'yes' && form.get('n') === '8');
+
+    const failed = checks.filter((ok) => !ok).length;
+    document.title = failed ? `Tests — ${failed} failed` : 'Tests — passed';
+  </script>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playground — GLAZE</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="../glaze.css">
+  <link rel="stylesheet" href="../site.css">
+  <script type="module" src="../glaze.js"></script>
+</head>
+<body>
+  <glaze-navbar>
+    <a class="brand" href="../index.html">GLAZE</a>
+    <a href="../docs/index.html">Docs</a>
+    <a href="index.html">Playground</a>
+    <a href="../examples/index.html">Examples</a>
+  </glaze-navbar>
+  <main class="wrap" style="padding:1.5rem 0 3rem">
+    <h1>Playground</h1>
+    <p class="lede">Tune a material and copy the element. The preview is the same renderer the components use.</p>
+    <div class="split">
+      <form class="controls" id="controls">
+        <label>Material
+          <select name="material">
+            <option value="clear">Clear</option>
+            <option value="frosted">Frosted</option>
+            <option value="tinted" selected>Tinted</option>
+          </select>
+        </label>
+        <label>Tint <input name="tint" type="color" value="#245bd6"></label>
+        <label>Text
+          <select name="tone">
+            <option value="dark">Light on color</option>
+            <option value="light">Dark on color</option>
+          </select>
+        </label>
+        <label>Frost <input name="frost" type="range" min="0" max="1" step="0.01" value="0.34"></label>
+        <label>Refract <input name="refract" type="range" min="0" max="48" step="1" value="16"></label>
+        <label>Dispersion <input name="dispersion" type="range" min="0" max="1.2" step="0.01" value="0.28"></label>
+        <label>Specular <input name="specular" type="range" min="0" max="1.4" step="0.01" value="0.75"></label>
+        <label>Bevel <input name="bevel" type="range" min="2" max="40" step="1" value="15"></label>
+        <label>Radius <input name="radius" type="range" min="0" max="40" step="1" value="18"></label>
+        <label>Label <input name="label" type="text" value="Continue"></label>
+        <label>Scene
+          <select name="scene">
+            <option value="">Warm</option>
+            <option value="alt">Garden</option>
+            <option value="ink">Ink</option>
+            <option value="sea">Sea</option>
+          </select>
+        </label>
+        <glaze-button type="button" id="copy">Copy HTML</glaze-button>
+      </form>
+      <div>
+        <div class="stage tall" id="stage">
+          <span class="blob coral"></span>
+          <span class="block blue"></span>
+          <span class="block gold"></span>
+          <span class="blob green"></span>
+          <span class="word" data-glaze-paint>Tune</span>
+          <div class="stack">
+            <glaze-button id="preview" material="tinted" tint="#245bd6" frost="0.34" refract="16" dispersion="0.28" specular="0.75" bevel="15" radius="18">Continue</glaze-button>
+            <glaze-card id="preview-card" material="tinted" tint="#245bd6" frost="0.34" refract="16" dispersion="0.28" specular="0.75" bevel="15" radius="18" style="width:min(100%,320px)">
+              <h2>Preview</h2>
+              <p>Same numbers, on a card.</p>
+            </glaze-card>
+          </div>
+        </div>
+        <pre id="snippet"></pre>
+      </div>
+    </div>
+  </main>
+  <script type="module">
+    const form = document.querySelector('#controls');
+    const button = document.querySelector('#preview');
+    const card = document.querySelector('#preview-card');
+    const stage = document.querySelector('#stage');
+    const snippet = document.querySelector('#snippet');
+    const fields = ['material', 'tint', 'frost', 'refract', 'dispersion', 'specular', 'bevel', 'radius'];
+
+    function apply() {
+      const data = new FormData(form);
+      for (const field of fields) {
+        button.setAttribute(field, data.get(field));
+        card.setAttribute(field, data.get(field));
+      }
+      const tone = data.get('tone');
+      button.toggleAttribute('tone', tone === 'light');
+      if (tone === 'light') button.setAttribute('tone', 'light');
+      else button.removeAttribute('tone');
+      const label = button.querySelector('.glaze-label');
+      if (label) label.textContent = data.get('label') || 'Continue';
+      stage.className = `stage tall ${data.get('scene') || ''}`.trim();
+      const attrs = fields.map((field) => `${field}="${data.get(field)}"`).join(' ');
+      const toneAttr = tone === 'light' ? ' tone="light"' : '';
+      const name = button.querySelector('.glaze-label')?.textContent || 'Continue';
+      snippet.textContent = `<glaze-button ${attrs}${toneAttr}>${name}</glaze-button>`;
+      Glaze.refresh();
+    }
+
+    form.addEventListener('input', apply);
+    form.addEventListener('change', apply);
+    document.querySelector('#copy').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(snippet.textContent);
+        Glaze.toast('Copied', { description: 'The element is on the clipboard.', kind: 'success', duration: 1600 });
+      } catch {
+        Glaze.toast('Select the snippet', { description: 'Clipboard permission was blocked.', kind: 'warning' });
+      }
+    });
+    apply();
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GLAZE — Liquid glass, plain JavaScript</title>
+  <meta name="description" content="GLAZE is a liquid glass UI library made of web components, WebGL2, and nothing else.">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="glaze.css">
+  <link rel="stylesheet" href="site.css">
+  <script type="module" src="glaze.js"></script>
+</head>
+<body>
+  <glaze-navbar>
+    <a class="brand" href="index.html">GLAZE</a>
+    <a href="docs/index.html">Docs</a>
+    <a href="playground/index.html">Playground</a>
+    <a href="examples/index.html">Examples</a>
+  </glaze-navbar>
+
+  <header class="hero wrap">
+    <div class="hero-grid">
+      <div>
+        <p class="kicker">WebGL2 · Web Components · Zero dependencies</p>
+        <h1 class="display">Glass, without the framework.</h1>
+        <p class="lede">Real-time refraction, frost, and spring motion for buttons, cards, and controls. Drop two files into any HTML page.</p>
+        <div class="row">
+          <glaze-button material="tinted" onclick="location.href='docs/index.html'">Browse components</glaze-button>
+          <glaze-button onclick="location.href='playground/index.html'">Open the playground</glaze-button>
+        </div>
+      </div>
+      <div class="stage tall">
+        <span class="blob coral"></span>
+        <span class="block blue"></span>
+        <span class="block gold"></span>
+        <span class="blob green"></span>
+        <div class="stack">
+          <glaze-card class="card-copy">
+            <p class="kicker">Hello</p>
+            <h2>Liquid, in the browser you already have.</h2>
+            <p>The card bends the color behind it. No React, no build step.</p>
+            <div class="row">
+              <glaze-badge>Live</glaze-badge>
+              <glaze-badge material="clear" tone="light">CSS fallback</glaze-badge>
+            </div>
+          </glaze-card>
+          <glaze-action-button demo="800">Deploy</glaze-action-button>
+          <glaze-slide-confirm id="open-docs" label="Slide to open the docs"></glaze-slide-confirm>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section wrap">
+    <h2>The set</h2>
+    <p class="lede">Each control is a custom element. Keyboard, forms, and ARIA are built in.</p>
+    <nav class="catalog">
+      <a href="docs/index.html#button">Button</a>
+      <a href="docs/index.html#action">Action Button</a>
+      <a href="docs/index.html#group">Button Group</a>
+      <a href="docs/index.html#card">Card</a>
+      <a href="docs/index.html#badge">Badge</a>
+      <a href="docs/index.html#tabs">Tabs</a>
+      <a href="docs/index.html#switch">Switch</a>
+      <a href="docs/index.html#checkbox">Checkbox</a>
+      <a href="docs/index.html#radio">Radio</a>
+      <a href="docs/index.html#range">Range</a>
+      <a href="docs/index.html#dropdown">Dropdown</a>
+      <a href="docs/index.html#select">Select</a>
+      <a href="docs/index.html#popover">Popover</a>
+      <a href="docs/index.html#dialog">Dialog</a>
+      <a href="docs/index.html#accordion">Accordion</a>
+      <a href="docs/index.html#search">Search</a>
+      <a href="docs/index.html#toast">Toast</a>
+      <a href="docs/index.html#slide">Slide to Confirm</a>
+      <a href="docs/index.html#navbar">Navigation Bar</a>
+      <a href="docs/index.html#dock">Dock</a>
+      <a href="docs/index.html#tooltip">Tooltip</a>
+    </nav>
+    <div class="stage flat">
+      <span class="blob coral"></span>
+      <span class="block blue"></span>
+      <span class="block gold"></span>
+      <glaze-dock>
+        <a href="docs/index.html" aria-label="Docs"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 4.5h9.5A2.5 2.5 0 0 1 18 7v12.5H8.5A2.5 2.5 0 0 0 6 22z"/><path d="M6 4.5A2.5 2.5 0 0 1 8.5 7H18"/></svg></a>
+        <a href="playground/index.html" aria-label="Playground"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.2M12 18.3v2.2M3.5 12h2.2M18.3 12h2.2M6 6l1.6 1.6M16.4 16.4 18 18M18 6l-1.6 1.6M7.6 16.4 6 18"/></svg></a>
+        <a href="examples/form.html" aria-label="Form"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></a>
+        <a href="examples/dashboard.html" aria-label="Dashboard"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="4" rx="1.5"/><rect x="13.5" y="10.5" width="7" height="10" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/></svg></a>
+      </glaze-dock>
+    </div>
+  </section>
+
+  <section class="section wrap split">
+    <div>
+      <h2>Two tags.</h2>
+      <p class="lede">Link the stylesheet and the module. The custom elements upgrade themselves.</p>
+    </div>
+    <pre><code>&lt;link rel="stylesheet" href="glaze.css"&gt;
+&lt;script type="module" src="glaze.js"&gt;&lt;/script&gt;
+
+&lt;glaze-button&gt;Continue&lt;/glaze-button&gt;
+&lt;glaze-switch checked&gt;&lt;/glaze-switch&gt;
+&lt;glaze-card&gt;
+  &lt;h2&gt;Hello GLAZE&lt;/h2&gt;
+  &lt;p&gt;Glass without frameworks.&lt;/p&gt;
+&lt;/glaze-card&gt;</code></pre>
+  </section>
+
+  <footer class="page-foot wrap">
+    <p>MIT. Inspired by Liquid Glass UI. Serve this folder over HTTP so the ES modules load.</p>
+  </footer>
+  <script type="module">
+    document.querySelector('#open-docs').addEventListener('glaze-confirm', () => {
+      location.href = 'docs/index.html';
+    });
+  </script>
+</body>
+</html>
